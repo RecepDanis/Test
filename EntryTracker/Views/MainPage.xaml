@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EntryTracker.Views.MainPage"
+             Title="Giriş Takip">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="0,0,0,10">
+
+        <!-- Dönem gezinme -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto"
+              BackgroundColor="#512BD4" Padding="10,8">
+            <Button Grid.Column="0" Text="◀" TextColor="White"
+                    BackgroundColor="Transparent" FontSize="20"
+                    Command="{Binding PrevPeriodCommand}" />
+            <Label  Grid.Column="1" Text="{Binding CurrentPeriod}"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    TextColor="White" FontSize="15" FontAttributes="Bold"/>
+            <Button Grid.Column="2" Text="▶" TextColor="White"
+                    BackgroundColor="Transparent" FontSize="20"
+                    Command="{Binding NextPeriodCommand}" />
+        </Grid>
+
+        <!-- Toplam -->
+        <Frame Grid.Row="1" BackgroundColor="#F0F0F0" Margin="10,8" Padding="12,6"
+               CornerRadius="8" HasShadow="False">
+            <Label HorizontalOptions="End" FontSize="14" FontAttributes="Bold">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Toplam: " TextColor="Gray"/>
+                        <Span Text="{Binding TotalAmount, StringFormat='₺{0:N2}'}"
+                              TextColor="#2ECC71" FontAttributes="Bold"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </Frame>
+
+        <!-- Liste -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Entries}" Margin="10,0">
+            <CollectionView.EmptyView>
+                <Label Text="Bu dönemde kayıt yok."
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       TextColor="Gray" FontSize="16" Margin="0,40"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView Margin="0,4">
+                        <!-- Sola kaydırınca Sil -->
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Sil" BackgroundColor="#E74C3C"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Frame BackgroundColor="White" CornerRadius="10"
+                               Padding="12,10" HasShadow="True">
+                            <Grid ColumnDefinitions="*,Auto,40">
+                                <!-- Sol: başlık + tarih + açıklama -->
+                                <StackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Title}"
+                                           FontAttributes="Bold" FontSize="15"/>
+                                    <Label Text="{Binding Date, StringFormat='{0:dd MMMM yyyy}'}"
+                                           FontSize="12" TextColor="#888"/>
+                                    <Label Text="{Binding Description}"
+                                           FontSize="12" TextColor="#555"
+                                           IsVisible="{Binding Description, Converter={StaticResource NotEmptyConverter}}"/>
+                                </StackLayout>
+
+                                <!-- Orta: tutar -->
+                                <Label Grid.Column="1"
+                                       Text="{Binding Amount, StringFormat='₺{0:N2}'}"
+                                       VerticalOptions="Center"
+                                       FontAttributes="Bold" FontSize="15"
+                                       TextColor="#2ECC71" Margin="8,0"/>
+
+                                <!-- Sağ: düzenle butonu -->
+                                <Button Grid.Column="2" Text="✏️"
+                                        FontSize="16" BackgroundColor="Transparent"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding .}"
+                                        VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Ekle Butonu -->
+        <Button Grid.Row="3"
+                Text="+ Yeni Giriş"
+                BackgroundColor="#512BD4" TextColor="White"
+                CornerRadius="10" Margin="10,6"
+                FontSize="16" FontAttributes="Bold"
+                Clicked="OnAddClicked"/>
+    </Grid>
+</ContentPage>

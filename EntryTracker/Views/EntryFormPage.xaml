@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EntryTracker.Views.EntryFormPage"
+             Title="Giriş">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="14">
+
+            <Label Text="Başlık *" FontAttributes="Bold"/>
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Örn: Market alışverişi"
+                   BackgroundColor="White"/>
+
+            <Label Text="Açıklama" FontAttributes="Bold"/>
+            <Entry x:Name="DescEntry"
+                   Placeholder="Opsiyonel"
+                   BackgroundColor="White"/>
+
+            <Label Text="Tutar (₺) *" FontAttributes="Bold"/>
+            <Entry x:Name="AmountEntry"
+                   Keyboard="Numeric"
+                   Placeholder="0.00"
+                   BackgroundColor="White"/>
+
+            <Label Text="Tarih *" FontAttributes="Bold"/>
+            <DatePicker x:Name="DatePicker"
+                        Format="dd/MM/yyyy"
+                        BackgroundColor="White"/>
+
+            <Button x:Name="SaveButton"
+                    Text="Kaydet"
+                    BackgroundColor="#512BD4" TextColor="White"
+                    CornerRadius="10" FontSize="16" FontAttributes="Bold"
+                    Margin="0,10,0,0"
+                    Clicked="OnSaveClicked"/>
+
+            <Button Text="İptal"
+                    BackgroundColor="#CCCCCC" TextColor="Black"
+                    CornerRadius="10" FontSize="15"
+                    Clicked="OnCancelClicked"/>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
